@@ -1,10 +1,236 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const sectionLinks = [
+	{ href: '#why-now', label: 'Why Now' },
+	{ href: '#how-it-works', label: 'How It Works' },
+	{ href: '#analyst-journey', label: 'Analyst Journey' },
+	{ href: '#trust-compliance', label: 'Trust & Compliance' },
+	{ href: '#faq', label: 'FAQ' },
+];
+
+const heroHighlights = [
+	{
+		title: 'Compliance-native',
+		description: 'KYC, auditability, and policy controls are designed into the protocol from day one.',
+	},
+	{
+		title: 'Privacy-preserving',
+		description: 'Borrowers can prove creditworthiness without exposing personal data on-chain.',
+	},
+	{
+		title: 'Uncollateralized lending',
+		description: 'Capital can reach qualified borrowers without requiring them to lock crypto collateral.',
+	},
+	{
+		title: 'Aligned incentives',
+		description: 'Validators earn from accuracy and share downside when loans they approve default.',
+	},
+];
+
+const whyNowCards = [
+	{
+		title: 'Regulatory Clarity',
+		description:
+			"The GENIUS Act, MiCA, SEC Crypto Task Force, and BCB Resolutions have created the first regulatory environment favorable to DeFi protocols with native KYC. Compliance is no longer a barrier, it's a competitive advantage.",
+	},
+	{
+		title: 'ZK Maturity',
+		description:
+			'Privacy-preserving identity verification is now production-ready. Borrowers can prove creditworthiness without exposing personal data on-chain.',
+	},
+	{
+		title: 'Institutional DeFi',
+		description:
+			'Leading credit rating agencies are already evaluating and rating on-chain protocols. The infrastructure is ready. The capital is waiting.',
+	},
+];
+
+const protocolParticipants = [
+	{
+		title: 'Borrower',
+		description:
+			'Requests credit, submits financial documentation, and provides information. After analysis, they sign the smart contract and receive funds directly to their wallet.',
+	},
+	{
+		title: 'Credit Analysts (Validators)',
+		description:
+			'Five independent analysts evaluate each credit proposal simultaneously. Each assigns a score from 1 to 1,000 and locks 10% of the loan amount as collateral using their own deposited funds. Analysts earn interest on each installment paid and are penalized in the event of default.',
+		detail:
+			"Validators operate independently. Each one submits their own analysis without visibility into other validators' scores. Only the investor sees the five top-ranked validators' scores at the time of funding, which prevents coordination and free-riding.",
+	},
+	{
+		title: 'Lenders / Investors',
+		description:
+			'Review the five validator scores and decide whether to fund the loan. Provide 100% of the capital. In the event of default, 50% of the loss is absorbed by the investor and the remaining 50% is covered by validators.',
+	},
+];
+
+const lendingFlow = [
+	{
+		title: 'Phase 1 - Credit Acquiring',
+		description:
+			'Borrower submits application -> Validators analyze and score independently -> Investor reviews scores and decides to fund -> Smart contract executed -> Funds released to Borrower',
+	},
+	{
+		title: 'Phase 2 - Installment Payments',
+		description:
+			'Borrower initiates payments -> Validators receive proportional interest on each installment paid -> Investor receives principal and interest',
+	},
+	{
+		title: 'Phase 3 - Settlement',
+		description:
+			'Final installment paid -> Validators receive ranking bonus -> Investor receives final balance -> Contract closed on-chain',
+	},
+];
+
+const analystJourney = [
+	{
+		title: 'Step 1 - Application',
+		description:
+			'Apply to join the protocol. Submit your ID, documents, professional profile, and other required data.',
+	},
+	{
+		title: 'Step 2 - Identification',
+		description:
+			'KYC, AML, and PEP screening. Once approved, you are eligible to analyze credit proposals.',
+	},
+	{
+		title: 'Step 3 - Security Deposit',
+		description:
+			'Deposit a minimum of $10K as collateral. This amount backs your first ranking as a Validator and signals your commitment to the protocol.',
+		detail:
+			'Your deposit enables proportional approvals: a $10K reserve allows you to support up to $100K in approved loan volume across multiple active deals, subject to availability.',
+	},
+	{
+		title: 'Step 4 - Analyst Credibility',
+		description:
+			'Your ranking improves over time based on the ratio between your security deposit and the successful credits you have approved. The more accurate your assessments, the higher your reputation and earning potential.',
+		detail:
+			'Only the five highest-ranked validators who approved a proposal are shown to the investor. Ranking is reputational: it increases priority and access to future deal flow, not direct cash bonuses.',
+	},
+];
+
+const securityColumns = [
+	{
+		title: 'Smart Contract Security',
+		items: ['3+ independent security audits', 'Formal verification of lending logic', 'Public bug bounty program'],
+	},
+	{
+		title: 'Regulatory Compliance',
+		items: ['Validators and clients KYC integrated from launch', 'FATF Travel Rule compatible', 'Institutional validator oversight'],
+	},
+];
+
+const compliancePrinciples = [
+	{
+		label: 'Regulatory Principles',
+		value: 'Verified and encrypted data · Minimal data exposure · Audited system',
+	},
+	{
+		label: 'Multi-Regulation Alignment',
+		value: 'Accountability · Minimum data collection · Necessity and proportionality · Risk-based approach · Security',
+	},
+	{
+		label: 'Model Regulatory Adherence',
+		value: 'No transit of personal data · No sharing of sensitive data · No transfer to foreign servers · Minimum access · Explicit consent',
+	},
+	{
+		label: 'KYC / AML / CFT (FATF/GAFI)',
+		value: 'User identification and verification · Ongoing monitoring · Proof of Innocence · Audit via commitment + signature · Banking partners trust on the audit and the protocol',
+	},
+	{
+		label: 'Travel Rule / VASP (FATF, FinCEN, EU)',
+		value: 'Screened users · Non-sanctioned users · No PII sharing · No banking secrecy violation · VASP privacy-preserving compatible',
+	},
+];
+
+const faqSections = [
+	{
+		title: 'How the Protocol Works',
+		description: 'Core mechanics, validator behavior, and how investors see each proposal.',
+		items: [
+			{
+				question: 'How does the validator deposit system work? Does a $10K deposit cover participation in any loan?',
+				answer:
+					'The security deposit functions as a collateral reserve. Each loan approval requires the validator to lock 10% of the approved loan amount. A $10K deposit allows participation in up to $100K in total approved loan volume simultaneously. For example, approving a $50K loan locks $5K, leaving $5K available for additional deals. Locked collateral is released progressively as loan installments are paid.',
+			},
+			{
+				question: 'How are validators assigned to credit proposals?',
+				answer:
+					'Validators are not assigned, they self-select which proposals to analyze. Any credentialed validator may review and score a proposal at any time. The five highest-ranked validators who approved a given proposal are the ones visible to the investor at the time of funding. If a higher-ranked validator approves after a lower-ranked one, the lower-ranked validator may be displaced and their locked collateral returned for reuse.',
+			},
+			{
+				question: "Do validators see each other's scores before submitting?",
+				answer:
+					"No. Each validator submits their analysis independently at their own discretion. Scores are not shared among validators. Only the investor has visibility into the five top-ranked validators' scores for a given proposal. This structure prevents coordination and ensures independent credit assessment.",
+			},
+			{
+				question: 'What does the ranking bonus at settlement mean?',
+				answer:
+					"The ranking bonus is reputational, not financial. Validators who consistently approve credits that are fully repaid improve their ranking over time. A higher ranking increases a validator's priority positioning in proposals and unlocks access to greater deal flow, but it does not generate a direct cash payment at settlement.",
+			},
+		],
+	},
+	{
+		title: 'Validators & Compliance',
+		description: 'Identity, ongoing eligibility, and how the protocol approaches regulated participation.',
+		items: [
+			{
+				question: 'How does KYC and identity verification work for validators?',
+				answer:
+					'Validators undergo a full onboarding process including KYC, AML, and PEP screening before being granted access to credit proposals. Their credentials and professional competencies are verified against recognized regulatory entities or information bureaus. This ensures that only qualified, auditable participants can act in the protocol.',
+			},
+			{
+				question: 'Are KYC credentials permanent or do they need renewal?',
+				answer:
+					'Borrower credentials are stored durably so that returning borrowers do not need to repeat the full onboarding process for subsequent loan applications. Validators are subject to ongoing compliance monitoring as part of their participation in the protocol.',
+			},
+			{
+				question: 'How does DPCS address the FATF Travel Rule?',
+				answer:
+					'The protocol is designed to be Travel Rule compatible. Screened and credentialed participants, combined with on-chain audit trails and off-chain encrypted data, allow the protocol to satisfy originator and beneficiary information requirements without exposing PII on-chain. DPCS is aligned with VASP privacy-preserving frameworks.',
+			},
+		],
+	},
+	{
+		title: 'Security & Audits',
+		description: 'How trust, auditing, and launch-readiness are being handled.',
+		items: [
+			{
+				question: 'Has the protocol been audited?',
+				answer:
+					'Smart contract audits are a core part of the DPCS security framework. The protocol targets three or more independent security audits, formal verification of lending logic, and a public bug bounty program. Audit timelines are aligned with the testnet and mainnet launch roadmap.',
+			},
+		],
+	},
+	{
+		title: 'Roadmap & Access',
+		description: 'Deployment decisions, target borrowers, and how the protocol plans to monetize sustainably.',
+		items: [
+			{
+				question: 'Which blockchain will DPCS deploy on?',
+				answer:
+					'DPCS is evaluating deployment on leading EVM-compatible networks with strong institutional support and low transaction costs. The final chain selection will be informed by ecosystem partnerships and infrastructure readiness.',
+			},
+			{
+				question: 'What types of borrowers is DPCS targeting?',
+				answer:
+					'DPCS is designed to serve companies seeking capital in a more efficient and less bureaucratic way than traditional debt markets. It aims to offer an experience comparable to tokenized debt issuance, but at lower cost and with greater accessibility for both issuers and investors. Individual borrowers and SMEs may also be served as the protocol matures.',
+			},
+			{
+				question: 'How does DPCS generate revenue?',
+				answer:
+					'The protocol earns through two mechanisms: an origination fee charged on each loan and collected proportionally over the installment payment flow, and a yield generated on validator security deposits staked within the protocol. This creates a clean, sustainable revenue model without dependence on interest rate spread.',
+			},
+		],
+	},
+];
 ---
 
 <Layout
-	title="DPCS — Thunder Finance"
-	description="DPCS by Thunder Finance: Decentralized Proof of Credit Score for compliant privacy-preserving uncollateralized crypto lending."
+	title="DPCS - Thunder Finance"
+	description="DPCS by Thunder Finance: decentralized proof of credit score for compliant, privacy-preserving uncollateralized crypto lending."
 >
 	<div class="relative min-h-screen overflow-hidden bg-[#0b0b0d] text-white normal-case">
 		<div
@@ -12,21 +238,24 @@ import Layout from '../layouts/Layout.astro';
 			style={`background-image: url("/Landing%20hero.png");`}
 			aria-hidden="true"
 		></div>
-		<div class="absolute inset-0 bg-gradient-to-b from-black/85 via-black/75 to-black/90" aria-hidden="true"></div>
+		<div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(254,208,0,0.14),_transparent_38%),linear-gradient(180deg,_rgba(4,4,5,0.52)_0%,_rgba(4,4,5,0.78)_42%,_rgba(4,4,5,0.96)_100%)]" aria-hidden="true"></div>
 
-		<main class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-12 text-left md:px-10">
+		<main class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-8 text-left md:px-10 md:py-12">
 			<p class="text-xs tracking-[0.2em] text-white/70 sm:text-sm">web3thunder.finance · hello@web3thunder.finance · @web3thunderfin</p>
 
-			<section class="rounded-3xl border border-[#FED000]/30 bg-black/40 p-7 backdrop-blur-sm sm:p-10">
-				<div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-					<div class="max-w-3xl space-y-4">
-						<p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#FED000]">DPCS — Thunder Finance</p>
-						<h1 class="text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">DPCS — Decentralized Proof of Credit Score</h1>
-						<p class="text-xl text-[#FED000] sm:text-2xl">Uncollateralized crypto lending</p>
-						<p class="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-							Thunder Finance bridges traditional credit infrastructure with DeFi, enabling compliant privacy-preserving loans without requiring borrowers to lock up collateral.
-						</p>
-						<div class="flex flex-wrap gap-3 pt-2">
+			<section class="overflow-hidden rounded-[2rem] border border-[#FED000]/30 bg-black/45 shadow-[0_0_120px_rgba(254,208,0,0.08)] backdrop-blur-sm">
+				<div class="grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+					<div class="space-y-6">
+						<div class="space-y-4">
+							<p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#FED000]">DPCS - Thunder Finance</p>
+							<h1 class="max-w-4xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">DPCS - Decentralized Proof of Credit Score</h1>
+							<p class="text-xl text-[#FED000] sm:text-2xl">Uncollateralized crypto lending</p>
+							<p class="max-w-3xl text-base leading-relaxed text-white/90 sm:text-lg">
+								Thunder Finance bridges traditional credit infrastructure with DeFi, enabling compliant, privacy-preserving loans without requiring borrowers to lock up collateral.
+							</p>
+						</div>
+
+						<div class="flex flex-wrap gap-3">
 							<a
 								href="https://web3-thunder-finance-web.vercel.app/"
 								target="_blank"
@@ -49,137 +278,243 @@ import Layout from '../layouts/Layout.astro';
 								rel="noreferrer"
 								class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#FED000] hover:text-[#FED000]"
 							>
-								Git
+								GitHub
 							</a>
 						</div>
+
+						<div class="flex flex-wrap gap-2 pt-2">
+							{
+								sectionLinks.map((link) => (
+									<a
+										href={link.href}
+										class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/75 transition hover:border-[#FED000]/40 hover:text-[#FED000]"
+									>
+										{link.label}
+									</a>
+								))
+							}
+						</div>
 					</div>
-					<img
-						src="/logo-header-index.png"
-						alt="Thunder Finance logo"
-						class="h-36 w-auto self-start rounded-xl lg:h-44"
-						loading="eager"
-						decoding="async"
-					/>
+
+					<div class="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0f0f10]/85 p-5 sm:p-6">
+						<div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(254,208,0,0.24),_transparent_52%)]" aria-hidden="true"></div>
+						<div class="relative space-y-6">
+							<img
+								src="/logo-header-index.png"
+								alt="Thunder Finance logo"
+								class="mx-auto h-auto w-full max-w-[18rem]"
+								loading="eager"
+								decoding="async"
+							/>
+
+							<div class="grid gap-3 sm:grid-cols-2">
+								{
+									heroHighlights.map((item) => (
+										<div class="rounded-2xl border border-white/10 bg-black/35 p-4">
+											<p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#FED000]">{item.title}</p>
+											<p class="mt-2 text-sm leading-relaxed text-white/80">{item.description}</p>
+										</div>
+									))
+								}
+							</div>
+						</div>
+					</div>
 				</div>
 			</section>
 
-			<section class="space-y-5 rounded-3xl border border-white/10 bg-black/35 p-7 sm:p-8">
+			<section id="why-now" class="space-y-5 rounded-[2rem] border border-white/10 bg-black/35 p-7 sm:p-8">
 				<h2 class="text-2xl font-bold text-[#FED000]">1. Why Now</h2>
-				<p class="font-semibold text-white">The Window Is Open — Three forces have converged to make DPCS possible today.</p>
+				<p class="font-semibold text-white">The Window Is Open - Three forces have converged to make DPCS possible today.</p>
 				<div class="grid gap-5 md:grid-cols-3">
-					<article class="rounded-2xl border border-white/10 bg-black/40 p-5">
-						<h3 class="text-lg font-semibold">Regulatory Clarity</h3>
-						<p class="mt-2 text-sm leading-relaxed text-white/85">The GENIUS Act, MiCA, SEC Crypto Task Force, and BCB Resolutions have created the first regulatory environment favorable to DeFi protocols with native KYC. Compliance is no longer a barrier, it's a competitive advantage.</p>
-					</article>
-					<article class="rounded-2xl border border-white/10 bg-black/40 p-5">
-						<h3 class="text-lg font-semibold">ZK Maturity</h3>
-						<p class="mt-2 text-sm leading-relaxed text-white/85">Polygon ID, zkMe, and Railgun PPOI have made privacy-preserving identity verification a production reality. Borrowers can prove creditworthiness without exposing personal data.</p>
-					</article>
-					<article class="rounded-2xl border border-white/10 bg-black/40 p-5">
-						<h3 class="text-lg font-semibold">Institutional DeFi</h3>
-						<p class="mt-2 text-sm leading-relaxed text-white/85">S&amp;P and Moody's are already rating on-chain protocols. The infrastructure is ready. The capital is waiting.</p>
-					</article>
+					{
+						whyNowCards.map((card) => (
+							<article class="rounded-2xl border border-white/10 bg-black/40 p-5">
+								<h3 class="text-lg font-semibold">{card.title}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-white/85">{card.description}</p>
+							</article>
+						))
+					}
 				</div>
 			</section>
 
-			<section class="space-y-5 rounded-3xl border border-white/10 bg-black/35 p-7 sm:p-8">
+			<section id="how-it-works" class="space-y-5 rounded-[2rem] border border-white/10 bg-black/35 p-7 sm:p-8">
 				<h2 class="text-2xl font-bold text-[#FED000]">2. How It Works</h2>
-				<p class="font-semibold text-white">The DPCS Protocol — Three participants. One trustless credit market.</p>
+				<p class="font-semibold text-white">The DPCS Protocol - Three participants. One trustless credit market.</p>
 				<div class="grid gap-5 md:grid-cols-3">
-					<div class="rounded-2xl border border-white/10 bg-black/40 p-5">
-						<h3 class="font-semibold">Borrower</h3>
-						<p class="mt-2 text-sm leading-relaxed text-white/85">Requests credit, submits financial documentation and information. After analysis, they sign the smart contract and receive funds directly to their wallet.</p>
-					</div>
-					<div class="rounded-2xl border border-white/10 bg-black/40 p-5">
-						<h3 class="font-semibold">Credit Analysts (Validators)</h3>
-						<p class="mt-2 text-sm leading-relaxed text-white/85">Five independent analysts or companies evaluate each credit proposal simultaneously. Each assigns a score (1–1000) and locks 10% of the loan amount as collateral. Analysts earn interest on each installment paid and are penalized in case of default.</p>
-					</div>
-					<div class="rounded-2xl border border-white/10 bg-black/40 p-5">
-						<h3 class="font-semibold">Lenders / Investors</h3>
-						<p class="mt-2 text-sm leading-relaxed text-white/85">Review the five validator scores and decide whether to fund the loan. Provide 100% of the capital. In case of default, 50% of the loss is absorbed and the other 50% is covered by the validators.</p>
-					</div>
+					{
+						protocolParticipants.map((participant) => (
+							<div class="rounded-2xl border border-white/10 bg-black/40 p-5">
+								<h3 class="font-semibold">{participant.title}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-white/85">{participant.description}</p>
+								{participant.detail && <p class="mt-3 text-sm leading-relaxed text-white/70">{participant.detail}</p>}
+							</div>
+						))
+					}
 				</div>
-				<div class="rounded-2xl border border-white/10 bg-black/40 p-5 text-sm leading-relaxed text-white/85">
-					<p class="text-base font-semibold text-white">The Lending Flow</p>
-					<p class="mt-2">Phase 1 — Credit Acquiring: Borrower submits application → Credit Bureau reports score → Validators analyze and score independently → Investor decides to fund → Smart contract executed → Funds released to Borrower</p>
-					<p class="mt-2">Phase 2 — Installment Payments: Borrower initiates payments → Validators receive proportional interest on each installment → Investor receives principal + interest</p>
-					<p class="mt-2">Phase 3 — Settlement: Final installment paid → Validators receive ranking bonus → Investor receives final balance → Contract closed on-chain</p>
-				</div>
-				<div class="rounded-2xl border border-[#FED000]/40 bg-[#FED000]/10 p-5 text-sm leading-relaxed text-white/90">
-					<p class="text-base font-semibold text-[#FED000]">Risk Distribution: Waterfall Model</p>
-					<p class="mt-2">Validators profit from accuracy — NOT volume.</p>
-					<p class="mt-2">On a $100K loan default:</p>
-					<ul class="mt-2 list-disc space-y-1 pl-5">
-						<li>Validator Stakes — $50K (50%): $10K deducted from each of the 5 validators who approved the credit</li>
-						<li>Investor Absorption — $50K (50%): Residual loss absorbed by the lender</li>
-					</ul>
-					<p class="mt-2">Distributed risk-sharing creates aligned incentives: validators profit from accuracy, not volume. The waterfall model protects the system and keeps all participants accountable.</p>
+				<div class="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
+					<div class="rounded-2xl border border-white/10 bg-black/40 p-5 text-sm leading-relaxed text-white/85">
+						<p class="text-base font-semibold text-white">The Lending Flow</p>
+						<div class="mt-4 space-y-3">
+							{
+								lendingFlow.map((phase) => (
+									<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+										<p class="font-semibold text-white">{phase.title}</p>
+										<p class="mt-2">{phase.description}</p>
+									</div>
+								))
+							}
+						</div>
+					</div>
+					<div class="rounded-2xl border border-[#FED000]/40 bg-[#FED000]/10 p-5 text-sm leading-relaxed text-white/90">
+						<p class="text-base font-semibold text-[#FED000]">Risk Distribution: Waterfall Model</p>
+						<p class="mt-2">Validators profit from accuracy - not volume.</p>
+						<p class="mt-4 font-semibold text-white">On a $100K loan default:</p>
+						<ul class="mt-3 space-y-3">
+							<li class="rounded-2xl border border-white/10 bg-black/20 p-4">
+								<span class="font-semibold text-white">Validator Stakes - $50K (50%)</span>
+								<p class="mt-2 text-white/80">$10K deducted from each of the 5 validators who approved the credit.</p>
+							</li>
+							<li class="rounded-2xl border border-white/10 bg-black/20 p-4">
+								<span class="font-semibold text-white">Investor Absorption - $50K (50%)</span>
+								<p class="mt-2 text-white/80">Residual loss absorbed by the lender.</p>
+							</li>
+						</ul>
+						<p class="mt-4">Distributed risk-sharing creates aligned incentives: validators profit from accuracy, not volume. The waterfall model protects the system and keeps all participants accountable.</p>
+					</div>
 				</div>
 			</section>
 
-			<section class="space-y-5 rounded-3xl border border-white/10 bg-black/35 p-7 sm:p-8">
+			<section id="analyst-journey" class="space-y-5 rounded-[2rem] border border-white/10 bg-black/35 p-7 sm:p-8">
 				<h2 class="text-2xl font-bold text-[#FED000]">3. The Analyst Journey</h2>
-				<p class="font-semibold text-white">Become a Credit Validator — Earn yield. Build reputation. Shape DeFi credit.</p>
+				<p class="font-semibold text-white">Become a Credit Validator - Earn yield. Build reputation. Shape DeFi credit.</p>
 				<ol class="grid gap-4 md:grid-cols-2">
-					<li class="rounded-2xl border border-white/10 bg-black/40 p-5"><p class="font-semibold">Step 1 — Application</p><p class="mt-2 text-sm leading-relaxed text-white/85">Apply to join the protocol. Submit your ID, documents, professional profile and other data.</p></li>
-					<li class="rounded-2xl border border-white/10 bg-black/40 p-5"><p class="font-semibold">Step 2 — Identification</p><p class="mt-2 text-sm leading-relaxed text-white/85">KYC, AML, and PEP screening. Once approved, you are eligible to analyze credit proposals.</p></li>
-					<li class="rounded-2xl border border-white/10 bg-black/40 p-5"><p class="font-semibold">Step 3 — Security Deposit</p><p class="mt-2 text-sm leading-relaxed text-white/85">Deposit a minimum of $10K as collateral. This amount backs your first ranking as a Validator and signals your commitment to the protocol.</p></li>
-					<li class="rounded-2xl border border-white/10 bg-black/40 p-5"><p class="font-semibold">Step 4 — Analyst Credibility</p><p class="mt-2 text-sm leading-relaxed text-white/85">Your ranking improves over time based on the ratio between your deposit and the successful credits you have approved. The more accurate your assessments, the higher your reputation.</p></li>
+					{
+						analystJourney.map((step) => (
+							<li class="rounded-2xl border border-white/10 bg-black/40 p-5">
+								<p class="font-semibold">{step.title}</p>
+								<p class="mt-2 text-sm leading-relaxed text-white/85">{step.description}</p>
+								{step.detail && <p class="mt-3 text-sm leading-relaxed text-white/70">{step.detail}</p>}
+							</li>
+						))
+					}
 				</ol>
 			</section>
 
-			<section class="space-y-5 rounded-3xl border border-white/10 bg-black/35 p-7 sm:p-8">
+			<section id="trust-compliance" class="space-y-5 rounded-[2rem] border border-white/10 bg-black/35 p-7 sm:p-8">
 				<h2 class="text-2xl font-bold text-[#FED000]">4. Trust &amp; Compliance</h2>
 				<p class="font-semibold text-white">Built for Institutions. Secured by Design.</p>
 				<div class="grid gap-5 md:grid-cols-2">
+					{
+						securityColumns.map((column) => (
+							<div class="rounded-2xl border border-white/10 bg-black/40 p-5 text-sm leading-relaxed text-white/85">
+								<p class="font-semibold text-white">{column.title}</p>
+								<ul class="mt-3 list-disc space-y-1 pl-5">
+									{column.items.map((item) => <li>{item}</li>)}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+				<p class="text-sm font-semibold text-[#FED000]">$2.2B stolen in DeFi in 2024 - security is non-negotiable.</p>
+				<div class="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
 					<div class="rounded-2xl border border-white/10 bg-black/40 p-5 text-sm leading-relaxed text-white/85">
-						<p class="font-semibold text-white">Smart Contract Security</p>
-						<ul class="mt-2 list-disc space-y-1 pl-5">
-							<li>3+ independent security audits</li>
-							<li>Formal verification of lending logic</li>
-							<li>Bug bounty program on ImmuneFi</li>
-						</ul>
+						<p class="font-semibold text-white">Compliance by Architecture</p>
+						<p class="mt-2">DPCS does not adapt compliance to the protocol - compliance is the protocol.</p>
+						<div class="mt-4 space-y-3">
+							{
+								compliancePrinciples.map((principle) => (
+									<p>
+										<span class="font-semibold text-white">{principle.label}</span>
+										{' '}
+										- {principle.value}
+									</p>
+								))
+							}
+						</div>
 					</div>
 					<div class="rounded-2xl border border-white/10 bg-black/40 p-5 text-sm leading-relaxed text-white/85">
-						<p class="font-semibold text-white">Regulatory Compliance</p>
-						<ul class="mt-2 list-disc space-y-1 pl-5">
-							<li>Validators and clients KYC integrated from launch</li>
-							<li>FATF Travel Rule compatible</li>
-							<li>Institutional validator oversight</li>
-						</ul>
+						<p class="font-semibold text-white">Institutional Validator Strategy</p>
+						<p class="mt-2">Institutional validators create a compliance and credibility moat that is difficult to replicate.</p>
+						<p class="mt-3">
+							DPCS is designed for participation by regulated institutions with established credit risk expertise, including rating agencies, major banks, and credit bureaus operating globally. These institutions bring credentialed assessment capacity, regulatory legitimacy, and data access that individual validators cannot replicate.
+						</p>
+						<p class="mt-3">
+							Institutional participants may engage through multi-authenticated custody arrangements and structured on-ramp and off-ramp mechanisms, allowing them to participate in protocol economics without direct smart contract exposure where required by their compliance frameworks.
+						</p>
 					</div>
-				</div>
-				<p class="text-sm font-semibold text-[#FED000]">$2.2B stolen in DeFi in 2024 — security is non-negotiable.</p>
-				<div class="rounded-2xl border border-white/10 bg-black/40 p-5 text-sm leading-relaxed text-white/85">
-					<p class="font-semibold text-white">Compliance by Architecture</p>
-					<p class="mt-2">DPCS does not adapt compliance to the protocol — compliance is the protocol.</p>
-					<p class="mt-2"><span class="font-semibold text-white">Regulatory Principles</span> — Verified and encrypted data · Minimal data exposure · Audited system</p>
-					<p class="mt-2"><span class="font-semibold text-white">Multi-Regulation Alignment</span> — Accountability · Minimum data collection · Necessity and proportionality · Risk-based approach · Security</p>
-					<p class="mt-2"><span class="font-semibold text-white">Model Regulatory Adherence</span> — No transit of personal data · No sharing of sensitive data · No transfer to foreign servers · Minimum access · Explicit consent</p>
-					<p class="mt-2"><span class="font-semibold text-white">KYC / AML / CFT (FATF/GAFI)</span> — User identification and verification · Ongoing monitoring · Proof of Innocence · Audit via commitment + signature · Banking partners trust on the audit and the protocol</p>
-					<p class="mt-2"><span class="font-semibold text-white">Travel Rule / VASP (FATF, FinCEN, EU)</span> — Screened users · Non-sanctioned users · No PII sharing · No banking secrecy violation · VASP Privacy-Preserving compatible</p>
-				</div>
-				<div class="rounded-2xl border border-white/10 bg-black/40 p-5 text-sm leading-relaxed text-white/85">
-					<p class="font-semibold text-white">Institutional Validator Strategy</p>
-					<p class="mt-2">Institutional validators create a compliance and credibility moat impossible to replicate.</p>
-					<p class="mt-2"><span class="font-semibold text-white">Credit Rating Agencies</span> — S&amp;P Global, Fitch Ratings · Already rating DeFi protocols on-chain</p>
-					<p class="mt-2"><span class="font-semibold text-white">Major Banks</span> — Itaú, Bradesco, Santander · Active blockchain projects</p>
-					<p class="mt-2"><span class="font-semibold text-white">Credit Bureaus</span> — Experian, regional bureaus globally · Local credit data access and expertise</p>
-					<p class="mt-2"><span class="font-semibold text-white">Compliance &amp; Security</span> — Crystal Intelligence, Chainalysis · On-chain monitoring and regulatory compliance</p>
 				</div>
 			</section>
 
-			<section class="space-y-5 rounded-3xl border border-[#FED000]/40 bg-[#FED000]/10 p-7 sm:p-8">
+			<section class="space-y-5 rounded-[2rem] border border-[#FED000]/40 bg-[#FED000]/10 p-7 sm:p-8">
 				<h2 class="text-2xl font-bold text-[#FED000]">5. Partner With Us</h2>
 				<p class="text-white">We are building the credit infrastructure for the next financial system.</p>
 				<p class="text-sm leading-relaxed text-white/90">We are actively seeking grants, ecosystem funding, and strategic investment partners to accelerate protocol development, testnet launch, and institutional validator onboarding.</p>
-				<div class="text-sm leading-relaxed text-white/90">
-					<p class="font-semibold text-white">Reach Out</p>
-					<p>Email: <a class="text-[#FED000] hover:underline" href="mailto:hello@web3thunder.finance">hello@web3thunder.finance</a></p>
-					<p>Twitter/X: <a class="text-[#FED000] hover:underline" href="https://x.com/web3thunderfin" target="_blank" rel="noreferrer">@web3thunderfin</a></p>
-					<p>Telegram: <span class="font-semibold">@jeffprestes</span></p>
+				<div class="grid gap-4 md:grid-cols-2">
+					<div class="rounded-2xl border border-white/10 bg-black/20 p-5 text-sm leading-relaxed text-white/90">
+						<p class="font-semibold text-white">Reach Out</p>
+						<p class="mt-3">
+							Email:
+							<a class="text-[#FED000] hover:underline" href="mailto:hello@web3thunder.finance">hello@web3thunder.finance</a>
+						</p>
+						<p class="mt-2">
+							Twitter/X:
+							<a class="text-[#FED000] hover:underline" href="https://x.com/web3thunderfin" target="_blank" rel="noreferrer">@web3thunderfin</a>
+						</p>
+					</div>
+					<div class="rounded-2xl border border-white/10 bg-black/20 p-5 text-sm leading-relaxed text-white/85">
+						<p class="font-semibold text-white">What we are looking for</p>
+						<p class="mt-3">Grant partners, ecosystem backers, and strategic collaborators that can help accelerate product development, testnet rollout, and institutional onboarding.</p>
+					</div>
 				</div>
-				<p class="pt-3 text-xs tracking-[0.2em] text-white/70">DPCS — Thunder Finance · web3thunder.finance</p>
+				<p class="pt-2 text-xs tracking-[0.2em] text-white/70">DPCS - Thunder Finance · web3thunder.finance</p>
+			</section>
+
+			<section id="faq" class="space-y-5 rounded-[2rem] border border-white/10 bg-black/35 p-7 sm:p-8">
+				<div class="max-w-3xl space-y-3">
+					<h2 class="text-2xl font-bold text-[#FED000]">6. Frequently Asked Questions</h2>
+					<p class="font-semibold text-white">Answers to the most common questions about how DPCS works.</p>
+					<p class="text-sm leading-relaxed text-white/75">Browse by topic and expand only the group you need. Each category works like a submenu, keeping the page easier to scan while still holding the full context.</p>
+				</div>
+
+				<div class="space-y-4">
+					{
+						faqSections.map((section, sectionIndex) => (
+							<details
+								class="group rounded-3xl border border-white/10 bg-black/40 transition open:border-[#FED000]/40 open:bg-[#111113]/95"
+								open={sectionIndex === 0}
+							>
+								<summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 [&::-webkit-details-marker]:hidden">
+									<div>
+										<p class="text-lg font-semibold text-white">{section.title}</p>
+										<p class="mt-1 text-sm leading-relaxed text-white/65">{section.description}</p>
+									</div>
+									<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 text-xl font-light text-[#FED000] transition group-open:rotate-45">+</span>
+								</summary>
+
+								<div class="border-t border-white/10 px-4 py-4 sm:px-5 sm:py-5">
+									<div class="space-y-3">
+										{
+											section.items.map((item, itemIndex) => (
+												<details
+													class="group/item rounded-2xl border border-white/10 bg-white/[0.03]"
+													open={sectionIndex === 0 && itemIndex === 0}
+												>
+													<summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-left [&::-webkit-details-marker]:hidden">
+														<p class="text-sm font-semibold leading-relaxed text-white">{item.question}</p>
+														<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-lg font-light text-[#FED000] transition group-open/item:rotate-45">+</span>
+													</summary>
+													<div class="border-t border-white/10 px-4 py-4 text-sm leading-relaxed text-white/75">
+														<p>{item.answer}</p>
+													</div>
+												</details>
+											))
+										}
+									</div>
+								</div>
+							</details>
+						))
+					}
+				</div>
 			</section>
 		</main>
 	</div>
